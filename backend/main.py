@@ -18,6 +18,7 @@ print("1. Login here to get your request token:", kite.login_url())
 
 request_token = input("2. Enter the request_token from the URL: ") 
 data = kite.generate_session(request_token, api_secret=api_secret)
+
 kite.set_access_token(data["access_token"])
 
 print("Access Token", request_token)
