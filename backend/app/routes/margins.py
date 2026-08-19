@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from kiteconnect import KiteConnect
 from pathlib import Path
+from backend.config import API_KEY, ACCESS_TOKEN
 
 env_path = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(dotenv_path=env_path)
@@ -17,13 +18,6 @@ def show_margins(kite: KiteConnect):
     except Exception as e:
         print(f"\nError: {e}\n")
 
-def show_positions(kite: KiteConnect):
-    try:
-        positions = kite.positions()
-        print(f"Positions: {positions}")
-    except Exception as e:
-        print(f"\nError: {e}\n\n\n")
-
 if __name__ == "__main__":  
     if not API_KEY or not ACCESS_TOKEN:
         print("Error: Could not load KITE_API_KEY or KITE_ACCESS_TOKEN from .env")
@@ -32,4 +26,3 @@ if __name__ == "__main__":
         kite = KiteConnect(api_key=API_KEY)
         kite.set_access_token(ACCESS_TOKEN)
         show_margins(kite)
-        show_positions(kite)

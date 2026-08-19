@@ -9,6 +9,7 @@ load_dotenv()
 
 #/broker/zerodha/login 
 #routing through the app's login link to get back a response with the access token for the day
+# main.py generates the access token -> Get's stored in the config.py then showed to all
 
 api_key = os.getenv("KITE_API_KEY")
 api_secret = os.getenv("KITE_API_SECRET")
