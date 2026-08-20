@@ -1,16 +1,17 @@
 import os
-from dotenv import load_dotenv
-from kiteconnect import KiteConnect
+import sys
 from pathlib import Path
-from backend.config import API_KEY, ACCESS_TOKEN
 
-env_path = Path(__file__).resolve().parents[2] / ".env"
-load_dotenv(dotenv_path=env_path)
+backend_dir = Path(__file__).resolve().parents[2]
+if str(backend_dir) not in sys.path:
+    sys.path.append(str(backend_dir))
 
-API_KEY = os.getenv("KITE_API_KEY")
-ACCESS_TOKEN = os.getenv("KITE_ACCESS_TOKEN")
+from config import get_kite_client
 
-def show_margins(kite: KiteConnect):
+def show_margins():
+
+    kite = get_kite_client()
+
     try:
         margins = kite.margins()
         live_balance = margins["equity"]["available"]["live_balance"]
@@ -18,11 +19,5 @@ def show_margins(kite: KiteConnect):
     except Exception as e:
         print(f"\nError: {e}\n")
 
-if __name__ == "__main__":  
-    if not API_KEY or not ACCESS_TOKEN:
-        print("Error: Could not load KITE_API_KEY or KITE_ACCESS_TOKEN from .env")
-        print(f"Attempted loading .env from: {env_path}")
-    else:
-        kite = KiteConnect(api_key=API_KEY)
-        kite.set_access_token(ACCESS_TOKEN)
-        show_margins(kite)
+if __name__ == "__main__":
+    show_margins()
